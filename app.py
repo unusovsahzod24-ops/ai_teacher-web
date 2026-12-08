@@ -3,7 +3,7 @@ from flask import Flask, jsonify, render_template, request
 from google import genai
 from google.genai import types
 
-app = Flask(__name__, template_folder=".", static_folder=".")
+app = Flask("ai_teacher", template_folder=".", static_folder=".")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
@@ -44,8 +44,3 @@ def ask():
         return jsonify({"answer": response.text})
     except Exception as e:
         return jsonify({"error": f"Хатогӣ ҳангоми дархост ба AI: {str(e)}"}), 500
-
-
-if name == "main":
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
