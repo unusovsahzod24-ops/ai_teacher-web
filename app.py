@@ -1,26 +1,25 @@
 import os
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, jsonify, render_template, request
 from google import genai
 from google.genai import types
 
-app = Flask(__name__)
+app = Flask(name, template_folder=".", static_folder=".")
 
-API_KEY = os.environ.get("GEMINI_API_KEY")
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
 TEACHER_INSTRUCTION = (
-    "Ту як муаллими меҳрубон, сабур ва доно ҳастӣ. "
-    "Мавзӯъҳо ва саволҳои хонандагонро бо забони тоҷикӣ (агар бо забони дигар пурсанд, бо ҳамон забон) "
-    "сода, дақиқ ва фаҳмо шарҳ деҳ. Мисолҳои ҳаётӣ биёр ва дар охир як саволи санҷишии кӯтоҳ деҳ."
+    "Шумо «AI Муаллим» ҳастед — муаллими меҳрубон, фаҳмо ва босавод барои хонандагон. "
+    "Мавзуъҳо ва саволҳоро бо забони тоҷикӣ ба таври сода, дақиқ ва қадам ба қадам фаҳмонед."
 )
 
-@app.route("/")
-def home():
-    return render_template("index.html")
 
-@app.route("/ping")
-def ping():
-    return jsonify({"status": "alive", "message": "AI Teacher is awake!"}), 200
+@app.route("/")
+def index():
+    if os.path.exists("index.html"):
+        return render_template("index.html")
+    return jsonify({"status": "alive", "message": "AI Teacher is awake!"})
+
 
 @app.route("/ask", methods=["POST"])
 def ask():
@@ -46,6 +45,7 @@ def ask():
     except Exception as e:
         return jsonify({"error": f"Хатогӣ ҳангоми дархост ба AI: {str(e)}"}), 500
 
-if__ name__==__"main__":
+
+if name == "main":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
