@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Муаллим</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #f3f6fb;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #0f172a; }
+    .subtitle { margin: 0 0 22px; color: #64748b; font-size: 14px; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: #2563eb; }
+    button {
+      margin-top: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .response-box {
+      margin-top: 24px;
+      padding: 18px;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      display: none;
+    }
+    .error-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Муаллим</h1>
+    <p class="subtitle">Мавзӯъ ё саволи худро нависед — муаллим ба таври сода шарҳ медиҳад.</p>
+
+    <textarea id="questionInput" placeholder="Масалан: Фарқи байни тағйирёбанда ва функсия дар Python чист?"></textarea>
+    <button id="askBtn" onclick="sendQuestion()">Пурсидан</button>
+
+    <div id="errorBox" class="error-box"></div>
+    <div id="responseBox" class="response-box"></div>
+  </div>
+
+  <script>
+    async function sendQuestion() {
+      const input = document.getElementById("questionInput");
+      const btn = document.getElementById("askBtn");
+      const responseBox = document.getElementById("responseBox");
+      const errorBox = document.getElementById("errorBox");
+
+      const question = input.value.trim();
+      errorBox.style.display = "none";
+
+      if (!question) {
+        errorBox.textContent = "Лутфан саволи худро нависед.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Муаллим фикр мекунад...";
+      responseBox.style.display = "none";
+
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "Хатогӣ рух дод.");
+        }
+
+        responseBox.textContent = data.answer;
+        responseBox.style.display = "block";
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Пурсидан";
+      }
+    }
+  </script>
+</body>
+</html>
