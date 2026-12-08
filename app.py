@@ -3,7 +3,7 @@ from flask import Flask, jsonify, render_template, request
 from google import genai
 from google.genai import types
 
-app = Flask(name, template_folder=".", static_folder=".")
+app = Flask(__name__, template_folder=".", static_folder=".")
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
