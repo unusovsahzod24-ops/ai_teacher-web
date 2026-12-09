@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Муаллим — Ёвари омӯзишии шумо</title>
+  <title>AI Муаллим Pro — Платформаи бисёрзабонаи омӯзишӣ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #eef4ff;
-      --bg-2: #f8faff;
-      --bg-3: #e8f0fe;
-      --card: rgba(255, 255, 255, 0.88);
-      --border: rgba(148, 163, 184, 0.25);
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #0ea5e9;
-      --answer-bg: #f8fafc;
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-text: #b91c1c;
-      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --blue-950: #06132b;
+      --blue-900: #0a1f44;
+      --blue-800: #0f2f66;
+      --blue-700: #16428b;
+      --blue-600: #1d5fd6;
+      --blue-500: #2575fc;
+      --cyan-400: #38bdf8;
+      --surface: rgba(13, 33, 68, 0.78);
+      --surface-light: rgba(255, 255, 255, 0.08);
+      --border: rgba(125, 211, 252, 0.22);
+      --text: #f8fafc;
+      --muted: #bae6fd;
+      --ok: #34d399;
+      --err-bg: rgba(127, 29, 29, 0.55);
+      --err-border: rgba(248, 113, 113, 0.55);
+      --err-text: #fecaca;
     }
 
     * {
@@ -34,183 +35,293 @@
 
     body {
       min-height: 100vh;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.14), transparent 42%),
-        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+        radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.25), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(37, 117, 252, 0.35), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(29, 95, 214, 0.28), transparent 50%),
+        linear-gradient(145deg, var(--blue-950), var(--blue-900) 55%, var(--blue-800));
+      padding: 24px 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(2, 10, 28, 0.65);
+      overflow: hidden;
+    }
+
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 28px 16px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 24px 30px;
+      background: linear-gradient(90deg, rgba(29, 95, 214, 0.34), rgba(14, 165, 233, 0.18));
+      border-bottom: 1px solid var(--border);
     }
 
-    .container {
-      width: 100%;
-      max-width: 780px;
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      padding: 32px;
-      animation: fadeUp 0.45s ease;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .header {
+    .brand {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
     }
 
-    .badge-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+    .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--cyan-400), var(--blue-600));
       display: grid;
       place-items: center;
-      font-size: 28px;
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      font-size: 30px;
+      box-shadow: 0 12px 28px rgba(37, 117, 252, 0.45);
       flex-shrink: 0;
     }
 
-    .title-group h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
+    .brand h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text);
     }
 
-    .title-group p {
-      margin-top: 4px;
-      font-size: 0.96rem;
+    .brand p {
       color: var(--muted);
-      line-height: 1.45;
+      font-size: 0.95rem;
+      margin-top: 3px;
     }
 
-    .chips {
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .select-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    select {
+      background: rgba(6, 19, 43, 0.85);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--cyan-400);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 24px;
+      padding: 28px 30px;
+    }
+
+    .card {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .quick-prompts {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
     }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 7px 12px;
+.q-btn {
+      background: rgba(29, 95, 214, 0.26);
+      color: var(--text);
+      border: 1px solid rgba(125, 211, 252, 0.3);
       border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .chip:hover {
-      color: var(--primary);
-      border-color: rgba(37, 99, 235, 0.35);
-      background: #eff6ff;
+    .q-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
       transform: translateY(-1px);
-    }
-
-    .input-box {
-      position: relative;
     }
 
     textarea {
       width: 100%;
-      min-height: 128px;
+      min-height: 155px;
       resize: vertical;
+      background: rgba(6, 19, 43, 0.75);
+      color: var(--text);
+      border: 1.5px solid var(--border);
       border-radius: 18px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
       padding: 16px 18px;
       font-family: inherit;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text);
+      font-size: 1.02rem;
+      line-height: 1.65;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    textarea::placeholder {
+      color: rgba(186, 230, 253, 0.55);
     }
 
-    .actions {
+    textarea:focus {
+      border-color: var(--cyan-400);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+
+    .media-bar {
       margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 47, 102, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .file-pill:hover {
+      background: rgba(29, 95, 214, 0.65);
+    }
+
+    .file-pill input[type="file"] {
+      display: none;
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      display: none;
+      background: rgba(6, 19, 43, 0.72);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .preview-box.active {
+      display: block;
+    }
+
+    .preview-box img,
+    .preview-box video {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .preview-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hint {
+      gap: 10px;
       font-size: 0.84rem;
       color: var(--muted);
     }
-.btn-submit {
+
+    .clear-btn {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue-500), var(--cyan-400));
+      color: #041024;
       border: none;
-      border-radius: 14px;
-      padding: 13px 24px;
+      border-radius: 16px;
+      padding: 14px 28px;
       font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 1.02rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 14px 30px rgba(37, 117, 252, 0.42);
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-submit:hover:not(:disabled) {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 14px 26px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 18px 36px rgba(56, 189, 248, 0.45);
     }
 
-    .btn-submit:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.65;
+    .btn-primary:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
     .spinner {
-      width: 17px;
-      height: 17px;
-      border: 2.5px solid rgba(255, 255, 255, 0.4);
-      border-top-color: #ffffff;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(4, 16, 36, 0.28);
+      border-top-color: #041024;
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
       display: none;
     }
 
-    .btn-submit.loading .spinner {
+    .btn-primary.loading .spinner {
       display: inline-block;
     }
 
@@ -220,193 +331,495 @@
       }
     }
 
-    .result-box {
+    .answer-panel {
       margin-top: 22px;
-      border-radius: 18px;
-      padding: 18px 20px;
-      background: var(--answer-bg);
-      border: 1px solid var(--border);
       display: none;
-      animation: fadeUp 0.3s ease;
+      background: rgba(6, 19, 43, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
     }
-
-    .result-box.visible {
+.answer-panel.visible {
       display: block;
     }
 
-    .result-box.error {
-      background: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error-text);
+    .answer-panel.error {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
     }
 
-    .result-header {
+    .answer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary);
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
     }
 
-    .result-box.error .result-header {
-      color: var(--error-text);
-    }
-
-    .copy-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      background: #f1f5f9;
-    }
-
-    .result-content {
+    .answer-title {
+      font-weight: 700;
       font-size: 0.98rem;
-      line-height: 1.7;
+      color: var(--cyan-400);
+    }
+
+    .answer-panel.error .answer-title {
+      color: var(--err-text);
+    }
+
+    .tool-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: rgba(29, 95, 214, 0.32);
+      color: var(--text);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    .answer-body {
+      font-size: 1.02rem;
+      line-height: 1.75;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 22px 18px;
-        border-radius: 20px;
+    .side-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--cyan-400);
+    }
+
+    .note-box {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--muted);
+      background: rgba(6, 19, 43, 0.6);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(125, 211, 252, 0.14);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: rgba(6, 19, 43, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .history-item:hover {
+      border-color: var(--cyan-400);
+      background: rgba(15, 47, 102, 0.75);
+    }
+
+    .history-q {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
       }
 
-      .title-group h1 {
-        font-size: 1.4rem;
+      .topbar,
+      .main-grid {
+        padding: 20px;
       }
 
-      .btn-submit {
+      .btn-primary {
         width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div class="badge-icon">🎓</div>
-      <div class="title-group">
-        <h1>AI Муаллим</h1>
-        <p>Мавзӯъ ё саволи худро нависед — муаллим ба таври сода шарҳ медиҳад[span_1](start_span)[span_1](end_span).</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🎓</div>
+        <div>
+          <h1>AI Муаллим Pro</h1>
+          <p>6 забон • Таҳлили расм • Овози хониш ва микрофон • Муҳити кабуди замонавӣ</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="select-group">
+          <label for="langSelect">Забони ҷавоб</label>
+          <select id="langSelect">
+            <option value="Тоҷикӣ" selected>🇹🇯 Тоҷикӣ</option>
+            <option value="Русӣ">🇷🇺 Русӣ</option>
+            <option value="Англисӣ">🇬🇧 Англисӣ</option>
+            <option value="Хитойӣ">🇨🇳 Хитойӣ</option>
+            <option value="Фаронсавӣ">🇫🇷 Фаронсавӣ</option>
+            <option value="Арабӣ">🇸🇦 Арабӣ</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="modeSelect">Режими кор</label>
+          <select id="modeSelect">
+            <option value="teach" selected>📚 Шарҳи дарс</option>
+            <option value="translate">🌍 Тарҷума</option>
+            <option value="image_analyze">🖼️ Таҳлили расм</option>
+            <option value="quiz">📝 Санҷиш / Тест</option>
+          </select>
+        </div>
       </div>
     </header>
+<div class="main-grid">
+      <section class="card">
+        <div class="quick-prompts">
+          <button type="button" class="q-btn" data-q="Қонунҳои Нютонро бо мисолҳои ҳаётӣ шарҳ деҳ.">⚖️ Қонунҳои Нютон</button>
+          <button type="button" class="q-btn" data-q="Ин матнро ба забонҳои Англисӣ, Русӣ ва Хитойӣ тарҷума кун: Илм калиди пешрафт аст.">🌐 Тарҷумаи бисёрзабона</button>
+          <button type="button" class="q-btn" data-q="Аз мавзӯи География 3 саволи тестӣ бо ҷавобҳояш тартиб деҳ.">📝 Тести омӯзишӣ</button>
+        </div>
 
-    <div class="chips" aria-label="Намунаи саволҳо">
-      <button type="button" class="chip" data-sample="Теоремаи Пифагорро бо мисоли оддӣ фаҳмон.">📐 Теоремаи Пифагор</button>
-      <button type="button" class="chip" data-sample="Фарқи байни HTML ва CSS чист?">🌐 HTML ва CSS</button>
-      <button type="button" class="chip" data-sample="5 қоидаи муҳим барои хондани зуд ва хотирмон нигоҳ доштани дарс кадомҳоянд?">🧠 Хотираи қавӣ</button>
+        <form id="askForm">
+          <textarea
+            id="questionInput"
+            placeholder="Савол, мавзӯъ ё матни худро бо Тоҷикӣ, Русӣ, Англисӣ, Хитойӣ, Фаронсавӣ ё Арабӣ нависед..."
+          ></textarea>
+
+          <div class="media-bar">
+            <label class="file-pill">
+              🖼️ Боргузории расм
+              <input type="file" id="imageInput" accept="image/*" />
+            </label>
+
+            <label class="file-pill">
+              🎬 Интихоби видео
+              <input type="file" id="videoInput" accept="video/*" />
+            </label>
+
+            <button type="button" id="micBtn" class="file-pill">
+              🎙️ Микрофон
+            </button>
+          </div>
+
+          <div id="previewBox" class="preview-box">
+            <div id="previewMedia"></div>
+            <div class="preview-meta">
+              <span id="previewInfo"></span>
+              <button type="button" id="clearMediaBtn" class="clear-btn">Тоза кардан</button>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <span id="statusHint" style="font-size: 0.85rem; color: var(--muted);">
+              Миёнабур: Ctrl + Enter барои фиристодан
+            </span>
+            <button type="submit" id="submitBtn" class="btn-primary">
+              <span class="spinner"></span>
+              <span id="submitLabel">Фиристодан ба AI Муаллим</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="answerPanel" class="answer-panel" aria-live="polite">
+          <div class="answer-head">
+            <span id="answerTitle" class="answer-title">Ҷавоби AI Муаллим</span>
+            <div class="tool-btns">
+              <button type="button" id="speakBtn" class="mini-btn">🔊 Хониши овозӣ</button>
+              <button type="button" id="stopSpeakBtn" class="mini-btn">⏹️ Қатъи овоз</button>
+              <button type="button" id="copyBtn" class="mini-btn">📋 Нусха</button>
+            </div>
+          </div>
+          <div id="answerBody" class="answer-body"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="side-title">📌 Таърихи дархостҳо ва эзоҳ</div>
+        <div class="note-box">
+          • <strong>Расм:</strong> Ба AI фиристода мешавад, то шарҳ ва таҳлил кунад.<br />
+          • <strong>Видео:</strong> Дар браузер намоиш дода мешавад; таҳлили амиқи видео дар сервери ройгони веб маҳдуд аст.<br />
+          • <strong>Овоз:</strong> Аз овози системавии браузер истифода мебарад.
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </aside>
     </div>
-
-    <form id="askForm">
-      <div class="input-box">
-        <textarea
-          id="questionInput"
-          placeholder="Масалан: Пойтахти Хитой кадом давлат аст ва дар ҷаҳон аз ҳама парчами кадом давлат дароз аст?..."
-          required
-        ></textarea>
-      </div>
-
-      <div class="actions">
-        <span class="hint">Барои зуд фиристодан: Ctrl + Enter</span>
-        <button type="submit" id="submitBtn" class="btn-submit">
-          <span class="spinner"></span>
-          <span id="btnText">Пурсидан</span>
-        </button>
-      </div>
-    </form>
-<section id="resultBox" class="result-box" aria-live="polite">
-      <div class="result-header">
-        <span id="resultTitle">Ҷавоби AI Муаллим</span>
-        <button type="button" id="copyBtn" class="copy-btn">Нусхабардорӣ</button>
-      </div>
-      <div id="resultContent" class="result-content"></div>
-    </section>
-  </main>
+  </div>
 
   <script>
     const form = document.getElementById("askForm");
-    const input = document.getElementById("questionInput");
-    const submitBtn = document.getElementById("submitBtn");
-    const btnText = document.getElementById("btnText");
-    const resultBox = document.getElementById("resultBox");
-    const resultTitle = document.getElementById("resultTitle");
-    const resultContent = document.getElementById("resultContent");
+    const questionInput = document.getElementById("questionInput");
+    const langSelect = document.getElementById("langSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const imageInput = document.getElementById("imageInput");
+    const videoInput = document.getElementById("videoInput");
+    const previewBox = document.getElementById("previewBox");
+    const previewMedia = document.getElementById("previewMedia");
+    const previewInfo = document.getElementById("previewInfo");
+    const clearMediaBtn = document.getElementById("clearMediaBtn");
+const submitBtn = document.getElementById("submitBtn");
+    const submitLabel = document.getElementById("submitLabel");
+    const answerPanel = document.getElementById("answerPanel");
+    const answerTitle = document.getElementById("answerTitle");
+    const answerBody = document.getElementById("answerBody");
+    const speakBtn = document.getElementById("speakBtn");
+    const stopSpeakBtn = document.getElementById("stopSpeakBtn");
     const copyBtn = document.getElementById("copyBtn");
+    const micBtn = document.getElementById("micBtn");
+    const historyList = document.getElementById("historyList");
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        input.value = chip.dataset.sample || "";
-        input.focus();
+    let selectedImage = null;
+    let selectedVideo = null;
+    const historyItems = [];
+
+    const langCodeMap = {
+      "Тоҷикӣ": "tg-TJ",
+      "Русӣ": "ru-RU",
+      "Англисӣ": "en-US",
+      "Хитойӣ": "zh-CN",
+      "Фаронсавӣ": "fr-FR",
+      "Арабӣ": "ar-SA",
+    };
+
+    document.querySelectorAll(".q-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        questionInput.value = btn.dataset.q || "";
+        questionInput.focus();
       });
     });
 
-    input.addEventListener("keydown", (e) => {
+    function renderMediaPreview() {
+      previewMedia.innerHTML = "";
+      if (selectedImage) {
+        const url = URL.createObjectURL(selectedImage);
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Расм";
+        previewMedia.appendChild(img);
+        previewInfo.textContent = Расм: ${selectedImage.name};
+        previewBox.classList.add("active");
+        return;
+      }
+      if (selectedVideo) {
+        const url = URL.createObjectURL(selectedVideo);
+        const vid = document.createElement("video");
+        vid.src = url;
+        vid.controls = true;
+        previewMedia.appendChild(vid);
+        previewInfo.textContent = Видео: ${selectedVideo.name} (танҳо пешнамоиш дар браузер);
+        previewBox.classList.add("active");
+        return;
+      }
+      previewBox.classList.remove("active");
+      previewInfo.textContent = "";
+    }
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) return;
+      selectedImage = file;
+      selectedVideo = null;
+      videoInput.value = "";
+      if (modeSelect.value === "teach") {
+        modeSelect.value = "image_analyze";
+      }
+      renderMediaPreview();
+    });
+
+    videoInput.addEventListener("change", () => {
+      const file = videoInput.files && videoInput.files[0];
+      if (!file) return;
+      selectedVideo = file;
+      selectedImage = null;
+      imageInput.value = "";
+      renderMediaPreview();
+    });
+
+    clearMediaBtn.addEventListener("click", () => {
+      selectedImage = null;
+      selectedVideo = null;
+      imageInput.value = "";
+      videoInput.value = "";
+      renderMediaPreview();
+    });
+
+    questionInput.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
         e.preventDefault();
         form.requestSubmit();
       }
     });
 
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(resultContent.textContent || "");
-        copyBtn.textContent = "Нусха шуд ✓";
-        setTimeout(() => {
-          copyBtn.textContent = "Нусхабардорӣ";
-        }, 1600);
-      } catch (_) {
-        copyBtn.textContent = "Нусха нашуд";
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition && micBtn) {
+      const recognition = new SpeechRecognition();
+      recognition.interimResults = false;
+
+      micBtn.addEventListener("click", () => {
+        recognition.lang = langCodeMap[langSelect.value] || "ru-RU";
+        micBtn.textContent = "🎙️ Гӯш додан...";
+        try {
+          recognition.start();
+        } catch (_) {
+          micBtn.textContent = "🎙️ Микрофон";
+        }
+      });
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        questionInput.value = (questionInput.value + " " + transcript).trim();
+      };
+
+      recognition.onend = () => {
+        micBtn.textContent = "🎙️ Микрофон";
+      };
+
+      recognition.onerror = () => {
+        micBtn.textContent = "🎙️ Микрофон";
+      };
+    } else if (micBtn) {
+      micBtn.addEventListener("click", () => {
+        alert("Дар ин браузер воридоти овозӣ бо микрофон дастгирӣ намешавад. Лутфан матн нависед.");
+      });
+    }
+speakBtn.addEventListener("click", () => {
+      const text = (answerBody.textContent || "").trim();
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCodeMap[langSelect.value] || "ru-RU";
+      window.speechSynthesis.speak(utter);
+    });
+
+    stopSpeakBtn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
     });
 
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(answerBody.textContent || "");
+        copyBtn.textContent = "✓ Нусха шуд";
+        setTimeout(() => {
+          copyBtn.textContent = "📋 Нусха";
+        }, 1500);
+      } catch (_) {}
+    });
+
+    function addHistory(qText, aText, lang) {
+      historyItems.unshift({
+        q: qText || "[Расм / Дархост]",
+        a: aText,
+        lang,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      });
+      historyList.innerHTML = "";
+      historyItems.slice(0, 12).forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = 
+          <div class="history-q">${item.q.replace(/</g, "&lt;")}</div>
+          <div class="history-meta">${item.lang} • ${item.time}</div>
+        ;
+        div.addEventListener("click", () => {
+          answerPanel.classList.remove("error");
+          answerPanel.classList.add("visible");
+          answerTitle.textContent = Ҷавоби AI Муаллим (${item.lang});
+          answerBody.textContent = item.a;
+        });
+        historyList.appendChild(div);
+      });
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const question = input.value.trim();
-      if (!question) return;
+      const question = questionInput.value.trim();
+      const language = langSelect.value;
+      const mode = modeSelect.value;
+
+      if (!question && !selectedImage) {
+        answerPanel.classList.add("visible", "error");
+        answerTitle.textContent = "Огоҳӣ";
+        answerBody.textContent = "Лутфан савол нависед ё расм бор кунед.";
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.classList.add("loading");
-      btnText.textContent = "Фиристода шуда истодааст...";
-      resultBox.classList.remove("visible", "error");
+      submitLabel.textContent = "AI ҷавоб омода мекунад...";
+      answerPanel.classList.remove("visible", "error");
 
       try {
-        const res = await fetch("/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question }),
-        });
+        let res;
+        if (selectedImage) {
+          const fd = new FormData();
+          fd.append("question", question);
+          fd.append("language", language);
+          fd.append("mode", mode);
+          fd.append("image", selectedImage);
+          res = await fetch("/ask", { method: "POST", body: fd });
+        } else {
+          res = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, language, mode }),
+          });
+        }
 
         const data = await res.json();
-        resultBox.classList.add("visible");
+        answerPanel.classList.add("visible");
 
         if (!res.ok || data.error) {
-          resultBox.classList.add("error");
-          resultTitle.textContent = "Хатогӣ";
-          resultContent.textContent = data.error || "Ҳангоми гирифтани ҷавоб хатогӣ рух дод.";
+          answerPanel.classList.add("error");
+          answerTitle.textContent = "Хатогӣ";
+          answerBody.textContent = data.error || "Хатогӣ ҳангоми гирифтани ҷавоб.";
         } else {
-          resultTitle.textContent = "Ҷавоби AI Муаллим";
-          resultContent.textContent = data.answer || "Ҷавоб холӣ баргашт.";
+          answerTitle.textContent = Ҷавоби AI Муаллим (${language});
+          answerBody.textContent = data.answer || "Ҷавоб холӣ баргашт.";
+          addHistory(question, answerBody.textContent, language);
         }
       } catch (err) {
-        resultBox.classList.add("visible", "error");
-        resultTitle.textContent = "Хатогии шабака";
-        resultContent.textContent = "Пайвастшавӣ бо сервер ба амал наомад: " + err.message;
+        answerPanel.classList.add("visible", "error");
+        answerTitle.textContent = "Хатогии шабака";
+        answerBody.textContent = "Пайвастшавӣ бо сервер ба амал наомад: " + err.message;
       } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove("loading");
-        btnText.textContent = "Пурсидан";
+        submitLabel.textContent = "Фиристодан ба AI Муаллим";
       }
     });
   </script>
