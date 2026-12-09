@@ -218,6 +218,7 @@
       color: var(--text);
       padding: 9px 14px;
       border-radius: 12px;
+      font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -330,8 +331,7 @@
         transform: rotate(360deg);
       }
     }
-
-    .answer-panel {
+.answer-panel {
       margin-top: 22px;
       display: none;
       background: rgba(6, 19, 43, 0.82);
@@ -339,7 +339,8 @@
       border-radius: 20px;
       padding: 20px;
     }
-.answer-panel.visible {
+
+    .answer-panel.visible {
       display: block;
     }
 
@@ -496,7 +497,7 @@
 
         <div class="select-group">
           <label for="modeSelect">Режими кор</label>
-          <select id="modeSelect">
+<select id="modeSelect">
             <option value="teach" selected>📚 Шарҳи дарс</option>
             <option value="translate">🌍 Тарҷума</option>
             <option value="image_analyze">🖼️ Таҳлили расм</option>
@@ -505,7 +506,8 @@
         </div>
       </div>
     </header>
-<div class="main-grid">
+
+    <div class="main-grid">
       <section class="card">
         <div class="quick-prompts">
           <button type="button" class="q-btn" data-q="Қонунҳои Нютонро бо мисолҳои ҳаётӣ шарҳ деҳ.">⚖️ Қонунҳои Нютон</button>
@@ -580,248 +582,261 @@
   </div>
 
   <script>
-    const form = document.getElementById("askForm");
-    const questionInput = document.getElementById("questionInput");
-    const langSelect = document.getElementById("langSelect");
-    const modeSelect = document.getElementById("modeSelect");
-    const imageInput = document.getElementById("imageInput");
-    const videoInput = document.getElementById("videoInput");
-    const previewBox = document.getElementById("previewBox");
-    const previewMedia = document.getElementById("previewMedia");
-    const previewInfo = document.getElementById("previewInfo");
-    const clearMediaBtn = document.getElementById("clearMediaBtn");
-const submitBtn = document.getElementById("submitBtn");
-    const submitLabel = document.getElementById("submitLabel");
-    const answerPanel = document.getElementById("answerPanel");
-    const answerTitle = document.getElementById("answerTitle");
-    const answerBody = document.getElementById("answerBody");
-    const speakBtn = document.getElementById("speakBtn");
-    const stopSpeakBtn = document.getElementById("stopSpeakBtn");
-    const copyBtn = document.getElementById("copyBtn");
-    const micBtn = document.getElementById("micBtn");
-    const historyList = document.getElementById("historyList");
+    (function () {
+      const form = document.getElementById("askForm");
+      const questionInput = document.getElementById("questionInput");
+      const langSelect = document.getElementById("langSelect");
+      const modeSelect = document.getElementById("modeSelect");
+      const imageInput = document.getElementById("imageInput");
+const videoInput = document.getElementById("videoInput");
+      const previewBox = document.getElementById("previewBox");
+      const previewMedia = document.getElementById("previewMedia");
+      const previewInfo = document.getElementById("previewInfo");
+      const clearMediaBtn = document.getElementById("clearMediaBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitLabel = document.getElementById("submitLabel");
+      const answerPanel = document.getElementById("answerPanel");
+      const answerTitle = document.getElementById("answerTitle");
+      const answerBody = document.getElementById("answerBody");
+      const speakBtn = document.getElementById("speakBtn");
+      const stopSpeakBtn = document.getElementById("stopSpeakBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const micBtn = document.getElementById("micBtn");
+      const historyList = document.getElementById("historyList");
 
-    let selectedImage = null;
-    let selectedVideo = null;
-    const historyItems = [];
+      let selectedImage = null;
+      let selectedVideo = null;
+      const historyItems = [];
 
-    const langCodeMap = {
-      "Тоҷикӣ": "tg-TJ",
-      "Русӣ": "ru-RU",
-      "Англисӣ": "en-US",
-      "Хитойӣ": "zh-CN",
-      "Фаронсавӣ": "fr-FR",
-      "Арабӣ": "ar-SA",
-    };
-
-    document.querySelectorAll(".q-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        questionInput.value = btn.dataset.q || "";
-        questionInput.focus();
-      });
-    });
-
-    function renderMediaPreview() {
-      previewMedia.innerHTML = "";
-      if (selectedImage) {
-        const url = URL.createObjectURL(selectedImage);
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = "Расм";
-        previewMedia.appendChild(img);
-        previewInfo.textContent = Расм: ${selectedImage.name};
-        previewBox.classList.add("active");
-        return;
-      }
-      if (selectedVideo) {
-        const url = URL.createObjectURL(selectedVideo);
-        const vid = document.createElement("video");
-        vid.src = url;
-        vid.controls = true;
-        previewMedia.appendChild(vid);
-        previewInfo.textContent = Видео: ${selectedVideo.name} (танҳо пешнамоиш дар браузер);
-        previewBox.classList.add("active");
-        return;
-      }
-      previewBox.classList.remove("active");
-      previewInfo.textContent = "";
-    }
-
-    imageInput.addEventListener("change", () => {
-      const file = imageInput.files && imageInput.files[0];
-      if (!file) return;
-      selectedImage = file;
-      selectedVideo = null;
-      videoInput.value = "";
-      if (modeSelect.value === "teach") {
-        modeSelect.value = "image_analyze";
-      }
-      renderMediaPreview();
-    });
-
-    videoInput.addEventListener("change", () => {
-      const file = videoInput.files && videoInput.files[0];
-      if (!file) return;
-      selectedVideo = file;
-      selectedImage = null;
-      imageInput.value = "";
-      renderMediaPreview();
-    });
-
-    clearMediaBtn.addEventListener("click", () => {
-      selectedImage = null;
-      selectedVideo = null;
-      imageInput.value = "";
-      videoInput.value = "";
-      renderMediaPreview();
-    });
-
-    questionInput.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        e.preventDefault();
-        form.requestSubmit();
-      }
-    });
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition && micBtn) {
-      const recognition = new SpeechRecognition();
-      recognition.interimResults = false;
-
-      micBtn.addEventListener("click", () => {
-        recognition.lang = langCodeMap[langSelect.value] || "ru-RU";
-        micBtn.textContent = "🎙️ Гӯш додан...";
-        try {
-          recognition.start();
-        } catch (_) {
-          micBtn.textContent = "🎙️ Микрофон";
-        }
-      });
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        questionInput.value = (questionInput.value + " " + transcript).trim();
+      const langCodeMap = {
+        "Тоҷикӣ": "tg-TJ",
+        "Русӣ": "ru-RU",
+        "Англисӣ": "en-US",
+        "Хитойӣ": "zh-CN",
+        "Фаронсавӣ": "fr-FR",
+        "Арабӣ": "ar-SA"
       };
 
-      recognition.onend = () => {
-        micBtn.textContent = "🎙️ Микрофон";
-      };
-
-      recognition.onerror = () => {
-        micBtn.textContent = "🎙️ Микрофон";
-      };
-    } else if (micBtn) {
-      micBtn.addEventListener("click", () => {
-        alert("Дар ин браузер воридоти овозӣ бо микрофон дастгирӣ намешавад. Лутфан матн нависед.");
-      });
-    }
-speakBtn.addEventListener("click", () => {
-      const text = (answerBody.textContent || "").trim();
-      if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = langCodeMap[langSelect.value] || "ru-RU";
-      window.speechSynthesis.speak(utter);
-    });
-
-    stopSpeakBtn.addEventListener("click", () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    });
 
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(answerBody.textContent || "");
-        copyBtn.textContent = "✓ Нусха шуд";
-        setTimeout(() => {
-          copyBtn.textContent = "📋 Нусха";
-        }, 1500);
-      } catch (_) {}
-    });
-
-    function addHistory(qText, aText, lang) {
-      historyItems.unshift({
-        q: qText || "[Расм / Дархост]",
-        a: aText,
-        lang,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      });
-      historyList.innerHTML = "";
-      historyItems.slice(0, 12).forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-        div.innerHTML = 
-          <div class="history-q">${item.q.replace(/</g, "&lt;")}</div>
-          <div class="history-meta">${item.lang} • ${item.time}</div>
-        ;
-        div.addEventListener("click", () => {
-          answerPanel.classList.remove("error");
-          answerPanel.classList.add("visible");
-          answerTitle.textContent = Ҷавоби AI Муаллим (${item.lang});
-          answerBody.textContent = item.a;
+      document.querySelectorAll(".q-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          questionInput.value = btn.getAttribute("data-q") || "";
+          questionInput.focus();
         });
-        historyList.appendChild(div);
       });
-    }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const question = questionInput.value.trim();
-      const language = langSelect.value;
-      const mode = modeSelect.value;
-
-      if (!question && !selectedImage) {
-        answerPanel.classList.add("visible", "error");
-        answerTitle.textContent = "Огоҳӣ";
-        answerBody.textContent = "Лутфан савол нависед ё расм бор кунед.";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.classList.add("loading");
-      submitLabel.textContent = "AI ҷавоб омода мекунад...";
-      answerPanel.classList.remove("visible", "error");
-
-      try {
-        let res;
+      function renderMediaPreview() {
+        previewMedia.innerHTML = "";
         if (selectedImage) {
-          const fd = new FormData();
-          fd.append("question", question);
-          fd.append("language", language);
-          fd.append("mode", mode);
-          fd.append("image", selectedImage);
-          res = await fetch("/ask", { method: "POST", body: fd });
-        } else {
-          res = await fetch("/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question, language, mode }),
-          });
+          const imgUrl = URL.createObjectURL(selectedImage);
+          const img = document.createElement("img");
+          img.src = imgUrl;
+          img.alt = "Расм";
+          previewMedia.appendChild(img);
+          previewInfo.textContent = "Расм: " + selectedImage.name;
+          previewBox.classList.add("active");
+          return;
         }
-
-        const data = await res.json();
-        answerPanel.classList.add("visible");
-
-        if (!res.ok || data.error) {
-          answerPanel.classList.add("error");
-          answerTitle.textContent = "Хатогӣ";
-          answerBody.textContent = data.error || "Хатогӣ ҳангоми гирифтани ҷавоб.";
-        } else {
-          answerTitle.textContent = Ҷавоби AI Муаллим (${language});
-          answerBody.textContent = data.answer || "Ҷавоб холӣ баргашт.";
-          addHistory(question, answerBody.textContent, language);
+        if (selectedVideo) {
+          const vidUrl = URL.createObjectURL(selectedVideo);
+          const vid = document.createElement("video");
+          vid.src = vidUrl;
+          vid.controls = true;
+          previewMedia.appendChild(vid);
+          previewInfo.textContent = "Видео: " + selectedVideo.name + " (танҳо пешнамоиш дар браузер)";
+          previewBox.classList.add("active");
+          return;
         }
-      } catch (err) {
-        answerPanel.classList.add("visible", "error");
-        answerTitle.textContent = "Хатогии шабака";
-        answerBody.textContent = "Пайвастшавӣ бо сервер ба амал наомад: " + err.message;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("loading");
-        submitLabel.textContent = "Фиристодан ба AI Муаллим";
+        previewBox.classList.remove("active");
+        previewInfo.textContent = "";
       }
-    });
+
+      imageInput.addEventListener("change", function () {
+        const file = imageInput.files && imageInput.files[0];
+        if (!file) return;
+        selectedImage = file;
+        selectedVideo = null;
+        videoInput.value = "";
+        if (modeSelect.value === "teach") {
+          modeSelect.value = "image_analyze";
+        }
+        renderMediaPreview();
+      });
+
+      videoInput.addEventListener("change", function () {
+        const file = videoInput.files && videoInput.files[0];
+        if (!file) return;
+        selectedVideo = file;
+        selectedImage = null;
+        imageInput.value = "";
+        renderMediaPreview();
+      });
+
+      clearMediaBtn.addEventListener("click", function () {
+        selectedImage = null;
+        selectedVideo = null;
+        imageInput.value = "";
+        videoInput.value = "";
+        renderMediaPreview();
+      });
+
+      questionInput.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          form.requestSubmit();
+        }
+      });
+
+      const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognitionCtor && micBtn) {
+        const recognition = new SpeechRecognitionCtor();
+        recognition.interimResults = false;
+micBtn.addEventListener("click", function () {
+          recognition.lang = langCodeMap[langSelect.value] || "ru-RU";
+          micBtn.textContent = "🎙️ Гӯш додан...";
+          try {
+            recognition.start();
+          } catch (err) {
+            micBtn.textContent = "🎙️ Микрофон";
+          }
+        });
+
+        recognition.onresult = function (event) {
+          const transcript = event.results[0][0].transcript;
+          questionInput.value = (questionInput.value + " " + transcript).trim();
+        };
+
+        recognition.onend = function () {
+          micBtn.textContent = "🎙️ Микрофон";
+        };
+
+        recognition.onerror = function () {
+          micBtn.textContent = "🎙️ Микрофон";
+        };
+      } else if (micBtn) {
+        micBtn.addEventListener("click", function () {
+          alert("Дар ин браузер воридоти овозӣ бо микрофон дастгирӣ намешавад. Лутфан матн нависед.");
+        });
+      }
+
+      speakBtn.addEventListener("click", function () {
+        const text = (answerBody.textContent || "").trim();
+        if (!text || !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCodeMap[langSelect.value] || "ru-RU";
+        window.speechSynthesis.speak(utter);
+      });
+
+      stopSpeakBtn.addEventListener("click", function () {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const text = answerBody.textContent || "";
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = "✓ Нусха шуд";
+          setTimeout(function () {
+            copyBtn.textContent = "📋 Нусха";
+          }, 1500);
+        }).catch(function () {});
+      });
+
+      function addHistory(qText, aText, lang) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        historyItems.unshift({
+          q: qText || "[Расм / Дархост]",
+          a: aText,
+          lang: lang,
+          time: timeStr
+        });
+
+        historyList.innerHTML = "";
+        historyItems.slice(0, 12).forEach(function (item) {
+          const div = document.createElement("div");
+          div.className = "history-item";
+          div.innerHTML =
+            '<div class="history-q">' + escapeHtml(item.q) + "</div>" +
+            '<div class="history-meta">' + escapeHtml(item.lang) + " • " + escapeHtml(item.time) + "</div>";
+          div.addEventListener("click", function () {
+            answerPanel.classList.remove("error");
+            answerPanel.classList.add("visible");
+            answerTitle.textContent = "Ҷавоби AI Муаллим (" + item.lang + ")";
+            answerBody.textContent = item.a;
+          });
+          historyList.appendChild(div);
+        });
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const question = questionInput.value.trim();
+        const language = langSelect.value;
+        const mode = modeSelect.value;
+
+        if (!question && !selectedImage) {
+          answerPanel.classList.add("visible", "error");
+          answerTitle.textContent = "Огоҳӣ";
+          answerBody.textContent = "Лутфан савол нависед ё расм бор кунед.";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add("loading");
+        submitLabel.textContent = "AI ҷавоб омода мекунад...";
+        answerPanel.classList.remove("visible", "error");
+
+        try {
+          let res;
+          if (selectedImage) {
+            const fd = new FormData();
+            fd.append("question", question);
+fd.append("language", language);
+            fd.append("mode", mode);
+            fd.append("image", selectedImage);
+            res = await fetch("/ask", { method: "POST", body: fd });
+          } else {
+            res = await fetch("/ask", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ question: question, language: language, mode: mode })
+            });
+          }
+
+          const data = await res.json();
+          answerPanel.classList.add("visible");
+
+          if (!res.ok || data.error) {
+            answerPanel.classList.add("error");
+            answerTitle.textContent = "Хатогӣ";
+            answerBody.textContent = data.error || "Хатогӣ ҳангоми гирифтани ҷавоб.";
+          } else {
+            answerTitle.textContent = "Ҷавоби AI Муаллим (" + language + ")";
+            answerBody.textContent = data.answer || "Ҷавоб холӣ баргашт.";
+            addHistory(question, answerBody.textContent, language);
+          }
+        } catch (err) {
+          answerPanel.classList.add("visible", "error");
+          answerTitle.textContent = "Хатогии шабака";
+          answerBody.textContent = "Пайвастшавӣ бо сервер ба амал наомад: " + err.message;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("loading");
+          submitLabel.textContent = "Фиристодан ба AI Муаллим";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
